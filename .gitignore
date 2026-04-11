@@ -1,0 +1,37 @@
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# VS Code settings (optional)
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Environment variables / secrets
+.env
+
+# Local data files
+data/
+*.db
+*.sqlite3
+
+# Logs
+*.log
+
+# Pytest / coverage (future-proofing)
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Packaging (not needed yet, but good practice)
+dist/
+build/
+*.egg-info/
