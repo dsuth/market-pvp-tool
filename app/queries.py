@@ -62,3 +62,30 @@ def get_item_by_type_id(type_id: int) -> tuple[int, str] | None:
         
         row = cursor.fetchone()
     return row
+
+def get_all_regions() -> list[tuple[int, str]]:
+    """Return all regions from the regions table."""
+    with get_connection() as connection:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT region_id, name
+            FROM regions
+            ORDER BY name
+        """)
+
+        return cursor.fetchall()
+
+
+def get_region_by_id(region_id: int) -> tuple[int, str] | None:
+    """Return one region by region_id."""
+    with get_connection() as connection:
+        cursor = connection.cursor()
+
+        cursor.execute("""
+            SELECT region_id, name
+            FROM regions
+            WHERE region_id = ?
+        """, (region_id,))
+
+        return cursor.fetchone()

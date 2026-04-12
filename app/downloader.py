@@ -20,5 +20,11 @@ def download_json(url: str, destination_filename: str) -> Path:
         json.dump(data, file, indent=2)
 
     print(f"Saved file: {destination_path}")
-    
+
     return destination_path
+
+def load_downloaded_json(file_path: Path) -> dict | list:
+    """Load a downloaded JSON file from disk."""
+    with file_path.open("r", encoding="utf-8") as file:
+        return json.load(file)
+    

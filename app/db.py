@@ -36,6 +36,12 @@ def create_tables() -> None:
                        FOREIGN KEY (type_id) REFERENCES items(type_id)
                        )
                        """)
+        cursor.execute("""
+                       CREATE TABLE IF NOT EXISTS regions (
+                       region_id INTEGER PRIMARY KEY,
+                       name TEXT NOT NULL UNIQUE
+                       )
+                       """)
         connection.commit()
 
 def initialise_database() -> None:
